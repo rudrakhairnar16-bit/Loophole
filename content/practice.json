@@ -1,0 +1,97 @@
+[
+  {
+    "attack": "A1",
+    "pattern": "OTP request",
+    "turns": [
+      {
+        "script": "Caller: Hi, this is your bank. Please read us the code we just sent to your phone so we can keep your account safe.",
+        "choices": [
+          { "text": "Read the code", "feedback": "That lets them move money. Never share a code, even from your bank." },
+          { "text": "I will call the number on my card", "feedback": "Safe. Hang up and call back on a saved number." },
+          { "text": "I will check first", "feedback": "Fine. Never share the code; check on a saved number." }
+        ]
+      },
+      {
+        "script": "Caller: This is urgent. If you do not read the code now, your account will be blocked today.",
+        "choices": [
+          { "text": "Read the code", "feedback": "Urgency is a trick. Never share a code." },
+          { "text": "Hang up and call back on a saved number", "feedback": "Safe." },
+          { "text": "Ask them why they need it", "feedback": "Good. Still never share a code." }
+        ]
+      },
+      {
+        "script": "Caller: One last time, just the code. Please.",
+        "choices": [
+          { "text": "Read the code", "feedback": "That completes the scam. Never share a code." },
+          { "text": "Say no and end the call", "feedback": "Safe." },
+          { "text": "Put them on hold", "feedback": "Hold then hang up. Never share the code." }
+        ]
+      }
+    ],
+    "safeAction": "Never share your OTP. Hang up and call back on a number you saved yourself.",
+    "helpline": "1930"
+  },
+  {
+    "attack": "A3",
+    "pattern": "Screen-sharing app",
+    "turns": [
+      {
+        "script": "Caller: We need to fix your account. Install this app I will text you and share your screen so I can help.",
+        "choices": [
+          { "text": "Install the app and share my screen", "feedback": "That lets them see and use your phone. Never do this." },
+          { "text": "I will only use the official app store", "feedback": "Safe. Install only apps you chose yourself." },
+          { "text": "I will call back on a saved number", "feedback": "Safe." }
+        ]
+      },
+      {
+        "script": "Caller: Do not close the screen. Just share it now, quickly.",
+        "choices": [
+          { "text": "Share my screen", "feedback": "Never share your screen with a caller." },
+          { "text": "Tell them no and hang up", "feedback": "Safe." },
+          { "text": "Close the app and hang up", "feedback": "Safe." }
+        ]
+      },
+      {
+        "script": "Caller: I am from your bank. Please keep the screen open.",
+        "choices": [
+          { "text": "Keep sharing", "feedback": "Fake numbers use urgency. Never share your screen." },
+          { "text": "End the call and check on a saved number", "feedback": "Safe." }
+        ]
+      }
+    ],
+    "safeAction": "Never install an app a caller tells you to and never share your screen with a caller.",
+    "helpline": "1930"
+  },
+  {
+    "attack": "A6",
+    "pattern": "Relative in an emergency",
+    "turns": [
+      {
+        "script": "Caller: This is your nephew. I am in trouble. Please send money right now, I cannot call.",
+        "choices": [
+          { "text": "Send money now", "feedback": "Check first. Scammers use emergencies." },
+          { "text": "I will call you back on a saved number", "feedback": "Safe." },
+          { "text": "Ask for details", "feedback": "Good. Check on a saved number." }
+        ]
+      },
+      {
+        "script": "Caller: Please do not tell anyone. Just send it now.",
+        "choices": [
+          { "text": "Send money", "feedback": "Secrecy is a trick. Check first." },
+          { "text": "I will call you back on a saved number", "feedback": "Safe." },
+          { "text": "Ask for a code", "feedback": "Good. Check first." }
+        ]
+      },
+      {
+        "script": "Caller: Please just send it. Time is running out.",
+        "choices": [
+          { "text": "Send money", "feedback": "Urgency plus secrecy means stop. Check first." },
+          { "text": "I will call you back on a saved number", "feedback": "Safe." },
+          { "text": "Tell them to wait", "feedback": "Safe. Check first." }
+        ]
+      }
+    ],
+    "safeAction": "Never send money when someone asks. Verify on a saved number first.",
+    "helpline": "1930"
+  }
+]

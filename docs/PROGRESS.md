@@ -5,7 +5,7 @@
 | Phase | Build | Gate | Status |
 |-------|-------|------|--------|
 | 1 Setup | Repo, memory files, scaffold, empty deploy | App opens on a phone | done |
-| 2 Engine | Actions, attacks, tasks, scoring | All §4.6 tests pass | pending |
+| 2 Engine | Actions, attacks, tasks, scoring | All §4.6 tests pass | done |
 | 3 AI | Fixtures, read-rule, checklist fallback | Accuracy recorded | pending |
 | 4 Screens | All routes, improve, practice | Full flow works | pending |
 | 5 Design | Style, motion, 3D, Hindi | Accessibility 95+, reduced motion | pending |
