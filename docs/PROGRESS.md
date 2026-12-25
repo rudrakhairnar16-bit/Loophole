@@ -7,7 +7,7 @@
 | 1 Setup | Repo, memory files, scaffold, empty deploy | App opens on a phone | done |
 | 2 Engine | Actions, attacks, tasks, scoring | All §4.6 tests pass | done |
 | 3 AI | Fixtures, read-rule, checklist fallback | Accuracy recorded | pending |
-| 4 Screens | All routes, improve, practice | Full flow works | pending |
+| 4 Screens | All routes, improve, practice | Full flow works | done |
 | 5 Design | Style, motion, 3D, Hindi | Accessibility 95+, reduced motion | pending |
 | 6 Proof | e2e, security, 5 users | No critical issue | pending |
 | 7 Submit | README, video, Devpost | Submitted by 6 PM 27 Dec | pending |
