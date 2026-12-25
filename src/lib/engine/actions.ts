@@ -1,0 +1,26 @@
+export type Action =
+  | "SHARE_CODE"
+  | "ENTER_OWN_CODE"
+  | "ENTER_PIN_PAY"
+  | "ENTER_PIN_RECEIVE"
+  | "INSTALL_APP"
+  | "SHARE_SCREEN"
+  | "OPEN_LINK"
+  | "CALL_UNKNOWN_NUMBER"
+  | "SEND_MONEY"
+  | "STAY_ON_CALL"
+  | "DIAL_CODE"
+
+export const ALL_ACTIONS: Action[] = [
+  "SHARE_CODE",
+  "ENTER_OWN_CODE",
+  "ENTER_PIN_PAY",
+  "ENTER_PIN_RECEIVE",
+  "INSTALL_APP",
+  "SHARE_SCREEN",
+  "OPEN_LINK",
+  "CALL_UNKNOWN_NUMBER",
+  "SEND_MONEY",
+  "STAY_ON_CALL",
+  "DIAL_CODE",
+]
