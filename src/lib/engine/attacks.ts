@@ -1,15 +1,10 @@
 import type { Action } from "./actions"
 
-export interface Step {
-  action: Action
-  asked: boolean
-}
-
 export interface Attack {
   id: string
   pattern: string
   inbound: boolean
-  steps: Step[]
+  steps: { action: Action; asked: boolean }[]
 }
 
 export const ATTACKS: Attack[] = [

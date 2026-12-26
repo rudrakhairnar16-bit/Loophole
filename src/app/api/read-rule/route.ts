@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server"
 import { readRule } from "@/lib/ai/provider"
 import { redactRuleText } from "@/lib/ai/redact"
+import { rateLimit, clientIp } from "@/lib/rateLimit"
 
 export async function POST(request: Request) {
+  if (!rateLimit(clientIp(request), 30, 60_000)) {
+    return NextResponse.json({ ok: false, error: "rate limited" }, { status: 429 })
+  }
   try {
     const body = await request.json().catch(() => null)
     const text = String(body?.rule ?? "")

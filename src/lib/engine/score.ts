@@ -15,17 +15,17 @@ export interface CommitmentVerify {
 
 export type Commitment = CommitmentNever | CommitmentVerify
 
+interface StepLike {
+  action: Action
+  asked: boolean
+}
+
 export interface ParsedRule {
   commitments: Commitment[]
   unsupported: string[]
 }
 
-export interface StepLike {
-  action: Action
-  asked: boolean
-}
-
-export function matches(c: CommitmentNever, step: StepLike): boolean {
+function matches(c: CommitmentNever, step: StepLike): boolean {
   return c.actions.includes(step.action) && (c.when === "always" || step.asked)
 }
 

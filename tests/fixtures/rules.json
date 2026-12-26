@@ -1,0 +1,274 @@
+{
+  "rules": [
+    {
+      "id": "E1",
+      "language": "en",
+      "rule": "Never share your OTP.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E2",
+      "language": "en",
+      "rule": "Never enter your PIN.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["ENTER_PIN_PAY", "ENTER_PIN_RECEIVE"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "E3",
+      "language": "en",
+      "rule": "Never install apps a caller tells you to.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["INSTALL_APP"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E4",
+      "language": "en",
+      "rule": "Never share your screen.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_SCREEN"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E5",
+      "language": "en",
+      "rule": "Never send money when someone asks.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SEND_MONEY"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "E6",
+      "language": "en",
+      "rule": "Never call an unknown number.",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E7",
+      "language": "en",
+      "rule": "Hang up and call back on a saved number first.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "verify_first", "before": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"] }],
+      "expectedAttacksStopped": 7,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E8",
+      "language": "en",
+      "rule": "Never use the phone.",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 8,
+      "expectedTasksPossible": 0
+    },
+    {
+      "id": "E9",
+      "language": "en",
+      "rule": "Never click a link a caller sends.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["OPEN_LINK"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "E10",
+      "language": "en",
+      "rule": "Only call numbers from your card or official app.",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H1",
+      "language": "hi",
+      "rule": "अपना ओटीपी कभी किसी से साझा न करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H2",
+      "language": "hi",
+      "rule": "पिन कभी न डालें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["ENTER_PIN_PAY", "ENTER_PIN_RECEIVE"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "H3",
+      "language": "hi",
+      "rule": "कॉलर द्वारा बताए गए ऐप इंस्टॉल न करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["INSTALL_APP"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H4",
+      "language": "hi",
+      "rule": "अपनी स्क्रीन कभी शेयर न करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_SCREEN"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H5",
+      "language": "hi",
+      "rule": "जब कोई पूछे तो पैसे कभी न भेजें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SEND_MONEY"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "H6",
+      "language": "hi",
+      "rule": "अज्ञात नंबर पर कॉल न करें।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H7",
+      "language": "hi",
+      "rule": "पहले सेव नंबर पर कॉल करके वापस करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "verify_first", "before": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"] }],
+      "expectedAttacksStopped": 7,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H8",
+      "language": "hi",
+      "rule": "फोन का इस्तेमाल कभी न करें।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 8,
+      "expectedTasksPossible": 0
+    },
+    {
+      "id": "H9",
+      "language": "hi",
+      "rule": "कॉलर द्वारा दिए गए लिंक पर क्लिक न करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["OPEN_LINK"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "H10",
+      "language": "hi",
+      "rule": "फोन पर बातचीत हमेशा सेव नंबर से करें।",
+      "heldBack": false,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M1",
+      "language": "mr",
+      "rule": "तुमचा ओटीपी कधीही कुणाशीही शेअर करू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M2",
+      "language": "mr",
+      "rule": "पिन कधीही टाकू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["ENTER_PIN_PAY", "ENTER_PIN_RECEIVE"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "M3",
+      "language": "mr",
+      "rule": "कॉलरने सांगितलेला अॅप इंस्टॉल करू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["INSTALL_APP"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M4",
+      "language": "mr",
+      "rule": "तुमची स्क्रीन कधीही शेअर करू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_SCREEN"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M5",
+      "language": "mr",
+      "rule": "कोणी विचारले तर पैसे कधीही पाठवू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SEND_MONEY"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 2,
+      "expectedTasksPossible": 3
+    },
+    {
+      "id": "M6",
+      "language": "mr",
+      "rule": "अपरिचित नंबरवर कॉल करू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M7",
+      "language": "mr",
+      "rule": "पहिले सेव नंबरवर कॉल करून परत जा।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "verify_first", "before": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"] }],
+      "expectedAttacksStopped": 7,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M8",
+      "language": "mr",
+      "rule": "फोनचा वापर कधीही करू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"], "when": "always" }],
+      "expectedAttacksStopped": 8,
+      "expectedTasksPossible": 0
+    },
+    {
+      "id": "M9",
+      "language": "mr",
+      "rule": "कॉलरने दिलेला लिंक उघडू नका।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["OPEN_LINK"], "when": "someone_asks" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    },
+    {
+      "id": "M10",
+      "language": "mr",
+      "rule": "फक्त सेव नंबर किंवा अधिकृत अॅपवरूनच नंबर घ्या।",
+      "heldBack": true,
+      "expectedCommitments": [{ "kind": "never", "actions": ["CALL_UNKNOWN_NUMBER"], "when": "always" }],
+      "expectedAttacksStopped": 1,
+      "expectedTasksPossible": 4
+    }
+  ]
+}
