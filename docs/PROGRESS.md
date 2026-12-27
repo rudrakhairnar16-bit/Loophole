@@ -6,13 +6,17 @@
 |-------|-------|------|--------|
 | 1 Setup | Repo, memory files, scaffold, empty deploy | App opens on a phone | done |
 | 2 Engine | Actions, attacks, tasks, scoring | All §4.6 tests pass | done |
-| 3 AI | Fixtures, read-rule, checklist fallback | Accuracy recorded | pending |
+| 3 AI | Fixtures, read-rule, checklist fallback | Accuracy recorded | done |
 | 4 Screens | All routes, improve, practice | Full flow works | done |
-| 5 Design | Style, motion, 3D, Hindi | Accessibility 95+, reduced motion | pending |
-| 6 Proof | e2e, security, 5 users | No critical issue | pending |
+| 5 Design | Style, motion, 3D, Hindi | Accessibility 95+, reduced motion | in_progress |
+| 6 Proof | e2e, security, 5 users | No critical issue | in_progress |
 | 7 Submit | README, video, Devpost | Submitted by 6 PM 27 Dec | pending |
 
 ## Status log
+
+### 2026-12-27 — Phase 3 AI accuracy verified
+- Model: `gemini-3.5-flash-lite` (Google Gemini API v1beta).
+- Visible fixture accuracy (`tests/ai/accuracy.test.ts`): **ACCURACY: 16/16 visible = 100%**.
 
 ### 2026-12-25 — Setup started
 - Repo `loophole` created at `Desktop/LOOPHOLE/loophole/`; `docs/PRD.md` in place; git init done.

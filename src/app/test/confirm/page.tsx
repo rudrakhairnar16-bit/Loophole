@@ -5,8 +5,30 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useStore, useRedirectIfNoState } from "@/lib/store";
 import type { Commitment } from "@/lib/engine/score";
+import { t, type Lang } from "@/lib/i18n";
 
-function plainSentence(c: Commitment): string {
+const CONFIRM_LABELS: Record<Lang, Record<string, string>> = {
+  en: {
+    heading: "Did we understand you?",
+    sub: "Plain sentences of what we understood. Tap one to remove it.",
+    notTested: "Not tested: {u}",
+    nothingLeft: "Nothing left to test. Add a rule or use the checklist.",
+    seeResults: "See results",
+    backToTyping: "Back to typing",
+    removedAria: "Remove this point",
+  },
+  hi: {
+    heading: "क्या हमने आपको सही समझा?",
+    sub: "समझे गए वाक्यों के सादे वाक्य। हटाने के लिए एक पर टैप करें।",
+    notTested: "परीक्षण नहीं: {u}",
+    nothingLeft: "कुछ भी शेष नहीं है। एक नियम जोड़ें या चेकलिस्ट का उपयोग करें।",
+    seeResults: "परिणाम देखें",
+    backToTyping: "टाइपिंग पर वापस जाएं",
+    removedAria: "यह बिंदु हटाएं",
+  },
+};
+
+function plainSentence(lang: Lang, c: Commitment): string {
   if (c.kind === "verify_first") {
     return "You will hang up and call back on a saved number before doing anything.";
   }
@@ -27,10 +49,12 @@ export default function ConfirmPage() {
   const { parsed, ruleText, setParsed } = useStore();
   useRedirectIfNoState();
   const [removed, setRemoved] = useState<number[]>([]);
+  const [lang, setLang] = useState<Lang>("en");
 
   if (!parsed) return null;
 
   const visible = parsed.commitments.filter((_, i) => !removed.includes(i));
+  const L = CONFIRM_LABELS[lang];
 
   const remove = (i: number) => {
     setRemoved((prev) => [...prev, i]);
@@ -40,41 +64,57 @@ export default function ConfirmPage() {
 
   return (
     <main className="max-w-md mx-auto px-5 py-8">
-      <h1 className="text-2xl font-bold mb-2">Did we understand you?</h1>
-      <p className="mb-4 text-sm">Plain sentences of what we understood. Tap one to remove it.</p>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">{L.heading}</h1>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setLang("en")}
+            className={`px-3 py-1 rounded text-sm border ${lang === "en" ? "border-ink bg-ink text-background" : "border-ink text-ink"}`}
+          >
+            EN
+          </button>
+          <button
+            onClick={() => setLang("hi")}
+            className={`px-3 py-1 rounded text-sm border ${lang === "hi" ? "border-ink bg-ink text-background" : "border-ink text-ink"}`}
+          >
+            हिंदी
+          </button>
+        </div>
+      </div>
+      <p className="mb-4 text-sm">{L.sub}</p>
       {parsed.unsupported.length > 0 && (
         <ul className="mb-4">
           {parsed.unsupported.map((u, i) => (
-            <li key={i} className="text-sm">Not tested: {u}</li>
+            <li key={i} className="text-sm">{t(lang, "notTested", { u })}</li>
           ))}
         </ul>
       )}
       <ul className="flex flex-col gap-2 mb-4">
         {visible.map((c, i) => (
           <li key={i} className="border-2 border-ink rounded-lg p-3 flex justify-between items-start gap-2">
-            <span>{plainSentence(c)}</span>
+            <span>{plainSentence(lang, c)}</span>
             <button
               onClick={() => remove(i)}
               className="text-sm underline shrink-0"
-              aria-label="Remove this point"
+              aria-label={L.removedAria}
             >
-              Remove
+              {t(lang, "removedAria")}
             </button>
           </li>
         ))}
       </ul>
       {visible.length === 0 && (
-        <p className="mb-4">Nothing left to test. Add a rule or use the checklist.</p>
+        <p className="mb-4">{L.nothingLeft}</p>
       )}
       <button
         onClick={() => router.push("/results")}
         className="bg-amber text-ink font-bold px-6 py-3 rounded-full text-lg w-full"
         style={{ minHeight: 48 }}
       >
-        See results
+        {L.seeResults}
       </button>
       <Link href="/test" className="block mt-3 text-center underline">
-        Back to typing
+        {L.backToTyping}
       </Link>
     </main>
   );

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
-import type { ParsedRule } from "@/lib/engine/score";
+import type { Commitment } from "@/lib/engine/score";
+import { t, type Lang } from "@/lib/i18n";
 
 const EXAMPLES = [
   "Never share your OTP.",
@@ -11,36 +12,57 @@ const EXAMPLES = [
   "Never use the phone.",
 ];
 
-const CHECKLIST: { label: string; commit: ParsedRule["commitments"][0] }[] = [
+const CHECKLIST: { labelKey: string; commit: Commitment }[] = [
   {
-    label: "I will never share an OTP or code with anyone, even if someone asks.",
+    labelKey: "neverShareOTP",
     commit: { kind: "never", actions: ["SHARE_CODE"], when: "always" },
   },
   {
-    label: "I will never enter my PIN to pay or receive money.",
+    labelKey: "neverEnterPIN",
     commit: { kind: "never", actions: ["ENTER_PIN_PAY", "ENTER_PIN_RECEIVE"], when: "always" },
   },
   {
-    label: "I will never install an app that a caller tells me to.",
+    labelKey: "neverInstallApp",
     commit: { kind: "never", actions: ["INSTALL_APP"], when: "someone_asks" },
   },
   {
-    label: "I will never call a number I found by searching.",
+    labelKey: "neverCallUnknown",
     commit: { kind: "never", actions: ["CALL_UNKNOWN_NUMBER"], when: "always" },
   },
   {
-    label: "I will never send money when someone asks.",
+    labelKey: "neverSendMoney",
     commit: { kind: "never", actions: ["SEND_MONEY"], when: "someone_asks" },
   },
   {
-    label: "I will never share my screen or open a link a caller gives me.",
+    labelKey: "neverShareScreenOrLink",
     commit: { kind: "never", actions: ["SHARE_SCREEN", "OPEN_LINK"], when: "someone_asks" },
   },
   {
-    label: "I will hang up and call back on a saved number before doing anything.",
+    labelKey: "verifyFirst",
     commit: { kind: "verify_first", before: ["SHARE_CODE", "ENTER_OWN_CODE", "ENTER_PIN_PAY", "ENTER_PIN_RECEIVE", "INSTALL_APP", "SHARE_SCREEN", "OPEN_LINK", "CALL_UNKNOWN_NUMBER", "SEND_MONEY", "STAY_ON_CALL", "DIAL_CODE"] },
   },
 ];
+
+const CHECKLIST_LABELS: Record<Lang, Record<string, string>> = {
+  en: {
+    neverShareOTP: "I will never share an OTP or code with anyone, even if someone asks.",
+    neverEnterPIN: "I will never enter my PIN to pay or receive money.",
+    neverInstallApp: "I will never install an app that a caller tells me to.",
+    neverCallUnknown: "I will never call a number I found by searching.",
+    neverSendMoney: "I will never send money when someone asks.",
+    neverShareScreenOrLink: "I will never share my screen or open a link a caller gives me.",
+    verifyFirst: "I will hang up and call back on a saved number before doing anything.",
+  },
+  hi: {
+    neverShareOTP: "मैं कभी किसी के साथ अपना ओटीपी या कोड शेयर नहीं करूंगा, भले ही कोई पूछे।",
+    neverEnterPIN: "मैं कभी अपना पिन पेमेंट या रिसीव करने के लिए नहीं डालूंगा।",
+    neverInstallApp: "मैं कभी कोई ऐप इंस्टॉल नहीं करूंगा जो कॉलर मुझे बताए।",
+    neverCallUnknown: "मैं कभी कोई नंबर कॉल नहीं करूंगा जो मैंने सर्च करके पाया।",
+    neverSendMoney: "मैं कभी पैसे नहीं भेजूंगा जब कोई पूछे।",
+    neverShareScreenOrLink: "मैं कभी अपनी स्क्रीन शेयर नहीं करूंगा या कॉलर द्वारा दिया गया लिंक नहीं खोलूंगा।",
+    verifyFirst: "मैं कुछ भी करने से पहले फोन काटूंगा और सेव नंबर पर कॉल बैक करूंगा।",
+  },
+};
 
 export default function TestPage() {
   const router = useRouter();
@@ -49,15 +71,16 @@ export default function TestPage() {
   const [mode, setMode] = useState<"input" | "checklist">("input");
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [error, setError] = useState("");
+  const [lang, setLang] = useState<Lang>("en");
 
   const runInput = async () => {
     setError("");
     if (text.trim().length === 0) {
-      setError("Type your rule first, or use the checklist.");
+      setError(t(lang, "errorRequired"));
       return;
     }
     if (text.length > 500) {
-      setError("Keep the rule under 500 characters.");
+      setError(t(lang, "errorTooLong"));
       return;
     }
     const res = await fetch("/api/read-rule", {
@@ -67,7 +90,7 @@ export default function TestPage() {
     });
     const data = await res.json();
     if (data.ok) {
-      setParsed(text, data.rule as ParsedRule);
+      setParsed(text, data.rule);
       router.push("/test/confirm");
     } else {
       setMode("checklist");
@@ -78,7 +101,7 @@ export default function TestPage() {
     setError("");
     const commitments = CHECKLIST.filter((_, i) => selected.has(i)).map((c) => c.commit);
     if (commitments.length === 0) {
-      setError("Choose at least one protection.");
+      setError(t(lang, "errorChoose"));
       return;
     }
     setParsed("Checklist", { commitments, unsupported: [] });
@@ -96,19 +119,35 @@ export default function TestPage() {
 
   return (
     <main className="max-w-md mx-auto px-5 py-8">
-      <h1 className="text-2xl font-bold mb-4">Your rule</h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">{t(lang, "ruleLabel")}</h1>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setLang("en")}
+            className={`px-3 py-1 rounded text-sm border ${lang === "en" ? "border-ink bg-ink text-background" : "border-ink text-ink"}`}
+          >
+            EN
+          </button>
+          <button
+            onClick={() => setLang("hi")}
+            className={`px-3 py-1 rounded text-sm border ${lang === "hi" ? "border-ink bg-ink text-background" : "border-ink text-ink"}`}
+          >
+            हिंदी
+          </button>
+        </div>
+      </div>
       {mode === "input" ? (
         <>
-          <p className="mb-2">Type the safety rule your family follows. Keep it under 500 characters.</p>
+          <p className="mb-2">{t(lang, "ruleLabel")}</p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={4}
             maxLength={500}
-            placeholder="e.g. Never share your OTP."
+            placeholder={t(lang, "rulePlaceholder")}
             className="w-full border-2 border-ink rounded-lg p-3 text-base mb-2"
           />
-          <p className="text-sm mb-2">Examples:</p>
+          <p className="text-sm mb-2">{t(lang, "examplesLabel")}</p>
           <div className="flex flex-col gap-2 mb-4">
             {EXAMPLES.map((ex) => (
               <button
@@ -125,18 +164,18 @@ export default function TestPage() {
             className="bg-amber text-ink font-bold px-6 py-3 rounded-full text-lg w-full"
             style={{ minHeight: 48 }}
           >
-            Test our rule
+            {t(lang, "testButton")}
           </button>
           <button
             onClick={() => setMode("checklist")}
             className="mt-3 underline text-base w-full text-center"
           >
-            Use checklist instead
+            {t(lang, "checklistButton")}
           </button>
         </>
       ) : (
         <>
-          <p className="mb-2">Pick the protections your family uses.</p>
+          <p className="mb-2">{t(lang, "confirmSub")}</p>
           <div className="flex flex-col gap-2 mb-4">
             {CHECKLIST.map((c, i) => (
               <button
@@ -145,7 +184,7 @@ export default function TestPage() {
                 aria-pressed={selected.has(i)}
                 className={`text-left border-2 rounded-lg p-3 text-base ${selected.has(i) ? "border-amber bg-amber/20" : "border-ink"}`}
               >
-                {c.label}
+                {CHECKLIST_LABELS[lang][c.labelKey]}
               </button>
             ))}
           </div>
@@ -154,13 +193,13 @@ export default function TestPage() {
             className="bg-amber text-ink font-bold px-6 py-3 rounded-full text-lg w-full"
             style={{ minHeight: 48 }}
           >
-            See my results
+            {t(lang, "seeResults")}
           </button>
           <button
             onClick={() => setMode("input")}
             className="mt-3 underline text-base w-full text-center"
           >
-            Back to typing
+            {t(lang, "backToTyping")}
           </button>
         </>
       )}
