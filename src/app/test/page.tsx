@@ -138,22 +138,23 @@ export default function TestPage() {
       </div>
       {mode === "input" ? (
         <>
-          <p className="mb-2">{t(lang, "ruleLabel")}</p>
+          <p className="mb-2 text-ink/80">{t(lang, "ruleLabel")}</p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={4}
             maxLength={500}
             placeholder={t(lang, "rulePlaceholder")}
-            className="w-full border-2 border-ink rounded-lg p-3 text-base mb-2"
+            className="w-full bg-white border-2 border-ink rounded-xl p-3.5 text-base mb-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber"
           />
-          <p className="text-sm mb-2">{t(lang, "examplesLabel")}</p>
-          <div className="flex flex-col gap-2 mb-4">
+          <p className="text-sm font-semibold text-ink/70 mb-2">{t(lang, "examplesLabel")}</p>
+          <div className="flex flex-col gap-2 mb-5">
             {EXAMPLES.map((ex) => (
               <button
                 key={ex}
                 onClick={() => setText(ex)}
-                className="text-left border border-ink rounded-lg p-3 text-base"
+                className="text-left bg-white border border-ink/30 rounded-xl p-3 text-base hover:border-ink hover:bg-amber/10 transition-colors shadow-sm"
+                style={{ minHeight: 48 }}
               >
                 {ex}
               </button>
@@ -161,28 +162,29 @@ export default function TestPage() {
           </div>
           <button
             onClick={runInput}
-            className="bg-amber text-ink font-bold px-6 py-3 rounded-full text-lg w-full"
+            className="bg-amber text-ink font-bold px-6 py-3 rounded-full text-lg w-full shadow-sm hover:brightness-95 active:scale-[0.98] transition-all"
             style={{ minHeight: 48 }}
           >
             {t(lang, "testButton")}
           </button>
           <button
             onClick={() => setMode("checklist")}
-            className="mt-3 underline text-base w-full text-center"
+            className="mt-3 underline underline-offset-4 text-base w-full text-center py-2"
           >
             {t(lang, "checklistButton")}
           </button>
         </>
       ) : (
         <>
-          <p className="mb-2">{t(lang, "confirmSub")}</p>
-          <div className="flex flex-col gap-2 mb-4">
+          <p className="mb-3 text-ink/80">{t(lang, "confirmSub")}</p>
+          <div className="flex flex-col gap-2.5 mb-5">
             {CHECKLIST.map((c, i) => (
               <button
                 key={i}
                 onClick={() => toggle(i)}
                 aria-pressed={selected.has(i)}
-                className={`text-left border-2 rounded-lg p-3 text-base ${selected.has(i) ? "border-amber bg-amber/20" : "border-ink"}`}
+                className={`text-left border-2 rounded-xl p-3.5 text-base transition-colors shadow-sm ${selected.has(i) ? "border-amber bg-amber/20 font-medium" : "border-ink/30 bg-white hover:border-ink"}`}
+                style={{ minHeight: 48 }}
               >
                 {CHECKLIST_LABELS[lang][c.labelKey]}
               </button>

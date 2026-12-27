@@ -89,20 +89,23 @@ export default function PracticePage() {
           हिंदी
         </button>
       </div>
-      <p className="text-sm font-bold mb-2">{t(lang, "practiceHeading")}</p>
-      <h1 className="text-2xl font-bold mb-2">
+      <p className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber/20 border border-amber/50 text-ink mb-3">
+        {t(lang, "practiceHeading")}
+      </p>
+      <h1 className="text-2xl font-bold mb-1">
         {t(lang, "practiceLabel", { pattern: practice.pattern })}
       </h1>
-      <p className="text-sm mb-4">
+      <p className="text-sm text-ink/70 mb-4">
         {t(lang, "stepLabel", { i: String(turnIndex + 1), n: String(practice.turns.length) })}
       </p>
-      <div className="border-2 border-ink rounded-lg p-4 mb-4">{turn.script}</div>
-      <div className="flex flex-col gap-2 mb-4">
+      <div className="bg-white border-2 border-ink rounded-2xl rounded-tl-sm p-4 mb-4 shadow-sm">{turn.script}</div>
+      <div className="flex flex-col gap-2.5 mb-4">
         {turn.choices.map((c, i) => (
           <button
             key={i}
             onClick={choose}
-            className="text-left border-2 border-ink rounded-lg p-3 text-base"
+            className="text-left bg-white border-2 border-ink rounded-xl p-3.5 text-base font-medium hover:bg-amber/15 active:scale-[0.99] transition-all shadow-sm"
+            style={{ minHeight: 48 }}
           >
             {c.text}
           </button>
